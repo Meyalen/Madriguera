@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madriguera — Isis Rendón | Ilustración, Fotografía &amp; Diseño</title>
+  <meta name="description" content="Madriguera es el estudio creativo de Isis Rendón: ilustración, fotografía, diseño editorial y publicidad.">
+  <link rel="icon" type="image/svg+xml" href="img/logo-madriguera.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crafty+Girls&family=Estonia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cafe: #4f1002;
+      --cafe-oscuro: #4d0d00;
+      --verde: #9abf6a;
+      --verde-2: #a2c36e;
+      --amarillo: #fcf095;
+      --magenta: #be3691;
+      --magenta-2: #b43284;
+      --blanco: #ffffff;
+      --gris-globo: #e9e7e4;
+      --display: 'Estonia', cursive;
+      --hand: 'Crafty Girls', cursive;
+      --radius-card: 29px;
+      --radius-box: 23px;
+      --radius-btn: 19px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--verde) 0%, var(--amarillo) 48%, var(--magenta) 100%);
+      color: var(--cafe);
+      font-family: var(--hand);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cafe);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Hero con fondo de pasto */
+    .hero-header {
+      position: relative;
+      min-height: 360px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0) 15%, rgba(79, 16, 2, 0.85) 100%),
+        url('img/pasto-fondo.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 3px solid var(--cafe);
+    }
+
+    .top-bar {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .logo-tab {
+      width: 84px;
+      padding: 20px 14px 22px;
+      background: linear-gradient(180deg, var(--cafe) 0%, var(--magenta-2) 65%, var(--magenta) 100%);
+      border: 2px solid var(--cafe);
+      border-top: none;
+      border-radius: 0 0 42px 42px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(79, 16, 2, 0.3);
+    }
+
+    .logo-tab img {
+      width: 46px;
+      height: auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 12px;
+      padding-top: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      min-height: 46px;
+      padding: 10px 26px;
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-btn);
+      font-size: 1.125rem;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(79, 16, 2, 0.28);
+    }
+
+    .nav-pill.inicio {
+      background: linear-gradient(180deg, var(--amarillo) 0%, var(--verde) 100%);
+    }
+
+    .nav-pill.portafolio {
+      background: linear-gradient(180deg, var(--amarillo) 0%, #d4b86a 100%);
+    }
+
+    .nav-pill.contacto {
+      background: linear-gradient(180deg, #f3a4d7 0%, var(--magenta) 100%);
+      color: #1f0600;
+    }
+
+    .hero-brand-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 24px 8px;
+    }
+
+    .hero-brand-center img {
+      width: min(440px, 85vw);
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(79, 16, 2, 0.45));
+    }
+
+    /* Hoja principal blanca redondeada */
+    .sheet {
+      background: var(--blanco);
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-card);
+      padding: 48px 40px;
+      margin: 36px auto;
+      box-shadow: 0 14px 36px rgba(79, 16, 2, 0.14);
+    }
+
+    .section-title-estonia {
+      font-family: var(--display);
+      font-size: clamp(4.2rem, 9vw, 7.5rem);
+      font-weight: 400;
+      line-height: 0.85;
+      color: var(--cafe);
+    }
+
+    .section-title-estonia.medium {
+      font-size: clamp(3.4rem, 7vw, 5.2rem);
+    }
+
+    /* Sobre mí */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .polaroid {
+      position: relative;
+      background: var(--blanco);
+      border: 2px solid var(--cafe);
+      border-radius: 12px;
+      padding: 16px 16px 24px;
+      box-shadow: 0 12px 26px rgba(79, 16, 2, 0.18);
+      transform: rotate(-2deg);
+    }
+
+    .polaroid-clip {
+      position: absolute;
+      top: -28px;
+      right: 22px;
+      width: 52px;
+      transform: rotate(8deg);
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .polaroid-name {
+      text-align: center;
+      font-size: 1.75rem;
+      color: var(--magenta);
+      line-height: 1.1;
+    }
+
+    .about-box {
+      background: var(--amarillo);
+      border: 2px solid var(--cafe);
+      border-radius: 18px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .about-subtitle {
+      font-size: 1.5rem;
+      color: var(--cafe);
+      background: rgba(154, 191, 106, 0.45);
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 10px;
+      margin: 8px 0 16px;
+    }
+
+    .about-text {
+      font-size: 1.125rem;
+      color: var(--cafe);
+      max-width: 540px;
+    }
+
+    .about-text p + p {
+      margin-top: 12px;
+    }
+
+    .conejita-sobre-mi {
+      position: absolute;
+      right: -22px;
+      bottom: -36px;
+      width: 190px;
+      pointer-events: none;
+    }
+
+    /* Lo más reciente */
+    .recent-heading {
+      margin-bottom: 24px;
+    }
+
+    .showcase-card {
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-box);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .showcase-card.verde {
+      background: var(--verde);
+      color: var(--cafe);
+    }
+
+    .showcase-card.magenta {
+      background: var(--magenta);
+      color: var(--blanco);
+    }
+
+    .showcase-card.magenta .section-title-estonia {
+      color: var(--amarillo);
+    }
+
+    .showcase-desc {
+      font-size: 1.25rem;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+
+    .gallery-widget {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-main {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: var(--radius-box);
+      border: 2px solid var(--cafe);
+      background: var(--blanco);
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .thumb-btn {
+      padding: 0;
+      border: 2px solid var(--cafe);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--blanco);
+      height: 76px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .thumb-btn:hover,
+    .thumb-btn.active {
+      transform: translateY(-2px);
+      border-color: var(--amarillo);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-madriguera {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 28px;
+      border-radius: 16px;
+      font-size: 1.25rem;
+      border: 2px solid var(--cafe);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-madriguera:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(79, 16, 2, 0.25);
+    }
+
+    .btn-amarillo {
+      background: var(--amarillo);
+      color: var(--cafe);
+    }
+
+    .btn-cafe {
+      background: var(--cafe);
+      color: var(--verde);
+    }
+
+    .center-cta {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0 36px;
+    }
+
+    /* Callout conejita 2 */
+    .speech-callout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .speech-bubble {
+      background: var(--gris-globo);
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-box);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .speech-bubble p {
+      font-size: 1.25rem;
+      color: #000000;
+    }
+
+    /* Portafolio completo */
+    .portfolio-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed rgba(79, 16, 2, 0.3);
+    }
+
+    .portfolio-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--cafe);
+      background: var(--blanco);
+      color: var(--cafe);
+      font-size: 1rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--amarillo);
+    }
+
+    .category-block {
+      margin-bottom: 48px;
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-block.hidden-cat {
+      display: none;
+    }
+
+    .category-block h3 {
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .art-tile {
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      background: var(--amarillo);
+      transition: transform 0.2s ease;
+    }
+
+    .art-tile:hover {
+      transform: translateY(-4px);
+    }
+
+    .art-tile img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    /* Contacto */
+    .contact-card {
+      background: var(--amarillo);
+      border: 2px solid var(--cafe);
+      border-radius: var(--radius-box);
+      padding: 40px;
+    }
+
+    .contact-intro {
+      max-width: 820px;
+      margin: 12px 0 28px;
+      font-size: 1.25rem;
+      color: var(--cafe);
+    }
+
+    .contact-intro p + p {
+      margin-top: 12px;
+    }
+
+    .contact-form {
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 1.25rem;
+      color: var(--cafe);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--blanco);
+      border: 2px solid var(--cafe);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: var(--cafe);
+      font-family: var(--hand);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 24px 48px;
+      text-align: center;
+      color: var(--cafe);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-logo-name {
+      width: 180px;
+      height: auto;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.0625rem;
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .about-grid,
+      .showcase-card,
+      .speech-callout {
+        grid-template-columns: 1fr;
+      }
+
+      .conejita-sobre-mi {
+        position: static;
+        width: 150px;
+        margin: 16px auto 0;
+      }
+
+      .polaroid {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 28px 18px;
+        margin: 20px auto;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-tabs {
+        justify-content: center;
+        padding-top: 8px;
+      }
+
+      .nav-pill {
+        padding: 8px 16px;
+        font-size: 1rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card,
+      .showcase-card {
+        padding: 22px 16px;
+      }
+
+      .gallery-main,
+      .art-tile img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Hero -->
+  <header class="hero-header" id="inicio">
+    <div class="top-bar">
+      <a href="#inicio" class="logo-tab" aria-label="Madriguera Inicio">
+        <img src="img/logo-madriguera.svg" alt="Logotipo Madriguera">
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-pill inicio">Inicio</a>
+        <a href="#portafolio" class="nav-pill portafolio">Portafolio</a>
+        <a href="#contacto" class="nav-pill contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="hero-brand-center">
+      <img src="img/nombre-madriguera.svg" alt="Madriguera">
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOJA 1: SOBRE MÍ Y LO MÁS RECIENTE -->
+    <section class="sheet" aria-label="Sobre mí y trabajos recientes">
+      <div class="about-grid">
+        <div class="polaroid">
+          <img class="polaroid-clip" src="img/clip.png" alt="" aria-hidden="true">
+          <img class="polaroid-photo" src="img/yo.jpg" alt="Isis Rendón — Ilustradora y Diseñadora">
+          <div class="polaroid-name">Isis Rendón</div>
+        </div>
+
+        <div class="about-box">
+          <h1 class="section-title-estonia">Sobre mi</h1>
+          <div class="about-subtitle">Ilustradora &amp; Diseñadora</div>
+          <div class="about-text">
+            <p>Me gusta crear momentos, experiencias y recuerdos a través de mi arte.</p>
+            <p>Creo marcas, ilustro para editorial y cómic; fotografío, pinto y coso; hago un poco de todo.</p>
+          </div>
+          <img class="conejita-sobre-mi" src="img/conejita.png" alt="Ilustración de conejita Madriguera">
+        </div>
+      </div>
+
+      <h2 class="section-title-estonia medium recent-heading">Lo más reciente</h2>
+
+      <!-- Proyecto 1: Chiripa -->
+      <article class="showcase-card verde">
+        <div>
+          <h3 class="section-title-estonia">Chiripa</h3>
+          <p class="showcase-desc">
+            Para este festival me tocó participar como fotógrafa, fue una increíble experiencia, la música tan emotiva y la gente tan energética.
+          </p>
+        </div>
+
+        <div class="gallery-widget">
+          <img id="chiripa-main" class="gallery-main" src="img/chiripa-1.jpg" alt="Fotografía Festival Chiripa">
+          <div class="gallery-thumbs">
+            <button type="button" class="thumb-btn active" data-target="chiripa-main" data-src="img/chiripa-1.jpg" aria-label="Ver foto 1 de Chiripa">
+              <img src="img/chiripa-1.jpg" alt="Chiripa miniatura 1">
+            </button>
+            <button type="button" class="thumb-btn" data-target="chiripa-main" data-src="img/chiripa-2.jpg" aria-label="Ver foto 2 de Chiripa">
+              <img src="img/chiripa-2.jpg" alt="Chiripa miniatura 2">
+            </button>
+            <button type="button" class="thumb-btn" data-target="chiripa-main" data-src="img/chiripa-3.jpg" aria-label="Ver foto 3 de Chiripa">
+              <img src="img/chiripa-3.jpg" alt="Chiripa miniatura 3">
+            </button>
+            <button type="button" class="thumb-btn" data-target="chiripa-main" data-src="img/chiripa-4.jpg" aria-label="Ver foto 4 de Chiripa">
+              <img src="img/chiripa-4.jpg" alt="Chiripa miniatura 4">
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyecto 2: Don Juan -->
+      <article class="showcase-card magenta">
+        <div>
+          <h3 class="section-title-estonia">Don Juan</h3>
+          <p class="showcase-desc">
+            Rediseñé la icónica marca de la dulcería más tradicional que hay, la Don Juan; como parte de un proyecto, le di un toque fresco sin alejarlo de sus orígenes y sin cambiar su identidad.
+          </p>
+        </div>
+
+        <div class="gallery-widget">
+          <img id="donjuan-main" class="gallery-main" src="img/donjuan-1.png" alt="Rediseño de marca Dulcería Don Juan">
+          <div class="gallery-thumbs">
+            <button type="button" class="thumb-btn active" data-target="donjuan-main" data-src="img/donjuan-1.png" aria-label="Ver foto 1 de Don Juan">
+              <img src="img/donjuan-1.png" alt="Don Juan miniatura 1">
+            </button>
+            <button type="button" class="thumb-btn" data-target="donjuan-main" data-src="img/donjuan-2.png" aria-label="Ver foto 2 de Don Juan">
+              <img src="img/donjuan-2.png" alt="Don Juan miniatura 2">
+            </button>
+            <button type="button" class="thumb-btn" data-target="donjuan-main" data-src="img/donjuan-3.png" aria-label="Ver foto 3 de Don Juan">
+              <img src="img/donjuan-3.png" alt="Don Juan miniatura 3">
+            </button>
+            <button type="button" class="thumb-btn" data-target="donjuan-main" data-src="img/donjuan-4.png" aria-label="Ver foto 4 de Don Juan">
+              <img src="img/donjuan-4.png" alt="Don Juan miniatura 4">
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="center-cta">
+        <a href="#portafolio" class="btn-madriguera btn-amarillo">Ver más</a>
+      </div>
+
+      <div class="speech-callout">
+        <img src="img/conejita-2.png" alt="Ilustración de conejita invitando a escribir">
+        <div class="speech-bubble">
+          <p>¿Te gustó? Si es así podemos trabajar juntos, envíame un mensaje y te lo contestaré lo más pronto posible.</p>
+          <a href="#contacto" class="btn-madriguera btn-amarillo">Enviar mensaje</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOJA 2: PORTAFOLIO -->
+    <section id="portafolio" class="sheet" aria-label="Portafolio de trabajos">
+      <div class="portfolio-bar">
+        <h2 class="section-title-estonia medium">Portafolio</h2>
+        <div class="portfolio-filters" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="filter-chip active" data-cat="todas">Todas</button>
+          <button type="button" class="filter-chip" data-cat="ilustracion">Ilustración</button>
+          <button type="button" class="filter-chip" data-cat="fotografia">Fotografía</button>
+          <button type="button" class="filter-chip" data-cat="editorial">Editorial</button>
+          <button type="button" class="filter-chip" data-cat="publicidad">Publicidad</button>
+        </div>
+      </div>
+
+      <!-- Ilustración -->
+      <div class="category-block" data-cat="ilustracion">
+        <h3 class="section-title-estonia medium">Ilustración</h3>
+        <div class="grid-3">
+          <div class="art-tile"><img src="img/dibujo-1.jpg" alt="Ilustración 1 de Isis Rendón"></div>
+          <div class="art-tile"><img src="img/dibujo-2.jpg" alt="Ilustración 2 de Isis Rendón"></div>
+          <div class="art-tile"><img src="img/dibujo-3.jpg" alt="Ilustración 3 de Isis Rendón"></div>
+        </div>
+      </div>
+
+      <!-- Fotografía -->
+      <div class="category-block" data-cat="fotografia">
+        <h3 class="section-title-estonia medium">Fotografía</h3>
+        <div class="grid-3">
+          <div class="art-tile"><img src="img/foto-1.png" alt="Fotografía 1 de Isis Rendón"></div>
+          <div class="art-tile"><img src="img/foto-2.png" alt="Fotografía 2 de Isis Rendón"></div>
+          <div class="art-tile"><img src="img/foto-3.png" alt="Fotografía 3 de Isis Rendón"></div>
+        </div>
+      </div>
+
+      <!-- Editorial -->
+      <div class="category-block" data-cat="editorial">
+        <h3 class="section-title-estonia medium">Editorial</h3>
+        <div class="grid-3">
+          <div class="art-tile"><img src="img/editorial-kholat.jpg" alt="Proyecto editorial Kholat"></div>
+          <div class="art-tile"><img src="img/editorial-revista90s.jpg" alt="Proyecto editorial Revista 90s"></div>
+          <div class="art-tile"><img src="img/editorial-bluee.jpg" alt="Proyecto editorial Blüee"></div>
+        </div>
+      </div>
+
+      <!-- Publicidad -->
+      <div class="category-block" data-cat="publicidad">
+        <h3 class="section-title-estonia medium">Publicidad</h3>
+        <div class="grid-3">
+          <div class="art-tile"><img src="img/publi-aeromx.png" alt="Campaña publicitaria Aeroméxico"></div>
+          <div class="art-tile"><img src="img/publi-carro.png" alt="Campaña publicitaria automotriz"></div>
+          <div class="art-tile"><img src="img/publi-pepsi.png" alt="Campaña publicitaria Pepsi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOJA 3: CONTACTO -->
+    <section id="contacto" class="sheet" aria-label="Contacto">
+      <div class="contact-card">
+        <h2 class="section-title-estonia">Contáctame</h2>
+        <div class="contact-intro">
+          <p>¿Te gustó mi trabajo? ¿Tienes un proyecto donde crees que podría potenciarlo? ¿Necesitas alguna ilustración o fotografía?</p>
+          <p>Mándame un mensaje o escríbeme directamente a mi correo, lo que se te haga más cómodo; ¡responderé lo más pronto posible!</p>
+        </div>
+
+        <!-- IMPORTANTE PARA ISIS:
+             Cambia "TU_CODIGO" por tu código real de Formspree (por ejemplo: https://formspree.io/f/abcd1234)
+             para que los mensajes lleguen directo a tu correo. -->
+        <form class="contact-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+          <div class="field">
+            <label for="correo">Correo *</label>
+            <input type="email" id="correo" name="correo" placeholder="Introduce tu correo" required>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje" required></textarea>
+          </div>
+
+          <div class="contact-actions">
+            <button type="submit" class="btn-madriguera btn-cafe">Enviar</button>
+            <!-- IMPORTANTE PARA ISIS: Cambia 526690000000 por tu número real de WhatsApp -->
+            <a href="https://wa.me/526690000000" target="_blank" rel="noopener noreferrer" class="btn-madriguera btn-cafe">
+              Abrir WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img class="footer-logo-name" src="img/nombre-madriguera.svg" alt="Madriguera">
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <a href="#inicio">Sobre mí</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <p class="footer-copy">© 2026 Madriguera Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Galerías interactivas de Chiripa y Don Juan
+    document.querySelectorAll('.thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetImg = document.getElementById(btn.dataset.target);
+        if (targetImg) {
+          targetImg.src = btn.dataset.src;
+        }
+        const siblings = btn.parentElement.querySelectorAll('.thumb-btn');
+        siblings.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Filtros del portafolio
+    const chips = document.querySelectorAll('.filter-chip');
+    const blocks = document.querySelectorAll('.category-block');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        blocks.forEach(b => {
+          const show = cat === 'todas' || b.dataset.cat === cat;
+          b.classList.toggle('hidden-cat', !show);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
